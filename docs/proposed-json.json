@@ -1,0 +1,31 @@
+{
+  "header": {
+    "shipmentReference": "SHIP-101",
+    "originWarehouse": "TARGET-WH-01",
+    "receivingWarehouse": "CEVA-WH-01"
+  },
+  "lines": [
+    {
+      "containerId": "C01",
+      "cartons": [
+        {
+          "cartonId": "CTN-001",
+          "store": "CA-LA-004",
+          "plannedDispatchDate": "2027-01-12",
+          "items": [
+            { "itemId": "LABEL-TAPE", "quantity": 30 }
+          ]
+        },
+        {
+          "cartonId": "CTN-002",
+          "store": "CA-LA-007",
+          "plannedDispatchDate": "2027-01-14",
+          "items": [
+            { "itemId": "PRICE-TAG", "quantity": 100 },
+            { "itemId": "LABEL-TAPE", "quantity": 10 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+services:
+  n8n-warehouse:
+    build: .
+    ports:
+      - "127.0.0.1:5682:5678"
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: ${N8N_POSTGRES_HOST:?Set it in .env}
+      DB_POSTGRESDB_PORT: ${N8N_POSTGRES_PORT:?Set it in .env}
+      DB_POSTGRESDB_DATABASE: ${N8N_POSTGRES_DATABASE:?Set it in .env}
+      DB_POSTGRESDB_USER: ${N8N_POSTGRES_USER:?Set it in .env}
+      DB_POSTGRESDB_PASSWORD: ${N8N_POSTGRES_PASSWORD:?Set it in .env}
+    volumes:
+      - warehouse_n8n_data:/home/node/.n8n
+
+  target-sftp-server:
+    image: atmoz/sftp:alpine
+    command: "warehouse:warehouse-test:1001:1001:inbound"
+    ports:
+      - "127.0.0.1:2222:22"
+    volumes:
+      - target_sftp_data:/home/warehouse
+
+volumes:
+  warehouse_n8n_data:
+  target_sftp_data:
