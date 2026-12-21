@@ -1,48 +1,21 @@
-# n8n-nodes-warehouse
+# ASN
 
-This is an n8n community node. It lets you use _app/service name_ in your n8n workflows.
+A sample n8n project for processing shipment files and preparing them for an advance shipment notice (ASN).
 
-_App/service name_ is _one or two sentences describing the service this node integrates with_.
+The [ASN workflow](setup/workflows/asn.json) is configured to check an SFTP folder every minute, download JSON files, and validate their shipment data. Valid files are moved from `/inbound/new` to `/inbound/pending`; invalid files produce validation errors and do not pass the workflow's filter. The exported workflow is inactive and requires SFTP credentials in n8n.
 
-[n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/n8n-community-license/) workflow automation platform.
+An example shipment document is available in [docs/proposed-json.json](docs/proposed-json.json).
 
-[Installation](#installation)
-[Operations](#operations)
-[Credentials](#credentials)
-[Compatibility](#compatibility)
-[Usage](#usage)
-[Resources](#resources)
-[Version history](#version-history)
+## Local setup
 
-## Installation
+Docker Compose builds an n8n image with the project's community node and starts a local SFTP server. It expects an existing PostgreSQL database; copy `.env.example` to `.env` and set the connection values for your environment before starting it:
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation.
+```sh
+cp .env.example .env
+# Edit .env with the PostgreSQL connection details.
+docker compose up --build
+```
 
-## Operations
+n8n is exposed at `http://127.0.0.1:5682`, and SFTP at `127.0.0.1:2222`. Import the workflow into n8n and configure its SFTP credentials and required `/inbound/new` and `/inbound/pending` directories.
 
-_List the operations supported by your node._
-
-## Credentials
-
-_If users need to authenticate with the app/service, provide details here. You should include prerequisites (such as signing up with the service), available authentication methods, and how to set them up._
-
-## Compatibility
-
-This node needs n8n 2.46.1 or later.
-
-_State the minimum n8n version, as well as which versions you test against. You can also include any known version incompatibility issues._
-
-## Usage
-
-_This is an optional section. Use it to help users with any difficult or confusing aspects of the node._
-
-_By the time users are looking for community nodes, they probably already know n8n basics. But if you expect new users, you can link to the [Try it out](https://docs.n8n.io/try-it-out/) documentation to help them get started._
-
-## Resources
-
-* [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
-* _Link to app/service documentation._
-
-## Version history
-
-_This is another optional section. If your node has multiple versions, include a short description of available versions and what changed, as well as any compatibility impact._
+To upload files to the SFTP server's `/inbound` directory, place them in `content-for-sftp` and run `./content-for-sftp/sync`. Files in that folder are ignored by Git, except for the script.
