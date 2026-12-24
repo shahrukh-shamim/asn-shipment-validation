@@ -4,7 +4,7 @@ services:
     ports:
       - "127.0.0.1:5682:5678"
     environment:
-      DB_TYPE: postgresdb
+      DB_TYPE: ${N8N_DB_TYPE:?Set it in .env}
       DB_POSTGRESDB_HOST: ${N8N_POSTGRES_HOST:?Set it in .env}
       DB_POSTGRESDB_PORT: ${N8N_POSTGRES_PORT:?Set it in .env}
       DB_POSTGRESDB_DATABASE: ${N8N_POSTGRES_DATABASE:?Set it in .env}

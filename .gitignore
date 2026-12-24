@@ -4,4 +4,7 @@ node_modules
 /content-for-sftp/*
 !/content-for-sftp/sync
 
+setup/credentials/*
+!setup/credentials/.gitInclude
+
 .env
